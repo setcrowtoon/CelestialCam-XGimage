@@ -15,10 +15,10 @@ jobs:
       - run: unzip -o 'LensaAI*.zip'
       - run: sed -i 's#mavenCentral()#maven("https://maven-central.storage-download.googleapis.com/maven2/")#g' LensaAI/settings.gradle.kts
       - run: printf '\norg.gradle.jvmargs=-Xmx4g\n' >> LensaAI/gradle.properties
-      - run: sed -i 's/android:label="Lensa AI"/android:label="CelestiaCam XMage"/' LensaAI/app/src/main/AndroidManifest.xml
-      - run: gradle assembleDebug --stacktrace
+      - run: sed -i 's/android:label="Lensa AI"/android:label="CelestialCam XMage"/' LensaAI/app/src/main/AndroidManifest.xml
+      - run: gradle assembleRelease --stacktrace
         working-directory: LensaAI
       - uses: actions/upload-artifact@v4
         with:
-          name: CelestiaCam-apk
-          path: LensaAI/app/build/outputs/apk/debug/*.apk
+          name: CelestialCam-apk
+          path: LensaAI/app/build/outputs/apk/release/*.apk
